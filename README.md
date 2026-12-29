@@ -3,7 +3,11 @@ Simulated ECU fan controller: requirements to verification
 
 # ECU Fan Controller (`fan_demo`)
 
-A simulated ECU cooling-fan controller (software only) that demonstrates a complete, traceable engineering workflow — from **stakeholder needs** and **software requirements** all the way through **C++ implementation**, **deterministic testing**, **MCP integration in Antigravity IDE**, and a final **PASS/FAIL test report**.
+[![CI](https://github.com/ravikiranmysore/ai-assisted-ecu-vv/actions/workflows/ci.yml/badge.svg)](https://github.com/ravikiranmysore/ai-assisted-ecu-vv/actions/workflows/ci.yml)
+
+Built a simulated ECU fan controller in C++17 with requirement-linked GoogleTest unit tests, a deterministic SIL-style CSV harness, a scoped Python MCP server for AI-assisted test generation under human review, and GitHub Actions CI running automated checks on every push.
+
+The repository demonstrates a complete, traceable engineering workflow - from **stakeholder needs** and **software requirements** all the way through **C++ implementation**, **deterministic testing**, **MCP integration in Antigravity IDE**, **GitHub Actions CI**, and a final **PASS/FAIL test report**.
 
 ## Full end-to-end flow
 
@@ -15,6 +19,7 @@ flowchart TD
     UT["Unit Tests (GoogleTest)<br/>tests/test_fan_controller.cpp"]
     CSV["CSV Scenarios<br/>scenarios/*.csv"]
     HAR["C++ Test Harness (fan_harness)<br/>Deterministic grading (REQ-11)"]
+    CI["GitHub Actions CI (ci.yml)<br/>Automated checks on every push"]
     MCP["MCP Server (stdio)<br/>mcp_server/server.py (REQ-13)"]
     IDE["Antigravity IDE (AI Agent)"]
     HUM["Human Reviewer (REQ-12)"]
@@ -28,6 +33,9 @@ flowchart TD
     ARCH --> HAR
     CSV --> HAR
     HAR --> RES
+    UT --> CI
+    HAR --> CI
+    CI --> RES
 
     REQ -->|"read by list_requirements()"| MCP
     MCP -->|"run_scenario() / get_report()"| HAR
@@ -133,6 +141,12 @@ Once `fan-harness` is connected in Antigravity IDE:
 
 ---
 
+## Continuous Integration (CI)
+
+Every push to `main` triggers [GitHub Actions CI](https://github.com/ravikiranmysore/ai-assisted-ecu-vv/actions/workflows/ci.yml) (`.github/workflows/ci.yml`), which builds the project and runs automated checks — including the unit tests and scenario harness — so regressions and invalid scenarios are caught automatically.
+
+---
+
 ## Project layout
 
 | Path | Description |
@@ -144,6 +158,7 @@ Once `fan-harness` is connected in Antigravity IDE:
 | `scenarios/` | CSV test scenarios (`time_ms,temp_c,sensor_ok,expected_fan,expected_fault`) |
 | `tests/` | GoogleTest unit tests (`fan_tests`) |
 | `mcp_server/` | Python MCP server (`server.py`, `requirements.txt`) connecting `fan_harness` to Antigravity IDE |
+| `.github/workflows/ci.yml` | GitHub Actions workflow running automated checks on every push (on GitHub) |
 
 ## Building and running locally
 
