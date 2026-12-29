@@ -1,0 +1,6 @@
+time_ms,temp_c,sensor_ok,expected_fan,expected_fault
+0,70,1,0,0
+100,89.9,1,0,0
+200,90,1,1,0
+300,95,1,1,0
+400,75,1,0,0
